@@ -24,7 +24,7 @@ public class Produto {
 
     public void retirar(int qtd) throws EstoqueInsuficienteException {
         if (qtd > quantidade) {
-            throw new EstoqueInsuficienteException("So tem " + quantidade + " unidades de " + nome);
+            throw new EstoqueInsuficienteException("Só tem " + quantidade + " unidades de " + nome);
         }
         quantidade -= qtd;
     }
@@ -57,6 +57,6 @@ public class Produto {
 
     @Override
     public String toString() {
-        return String.format("%d - %s | R$ %.2f | qtd: %d (minimo %d)", codigo, nome, preco, quantidade, minimo);
+        return String.format("%d - %s | R$ %.2f | qtd: %d (mínimo %d)", codigo, nome, preco, quantidade, minimo);
     }
 }

@@ -18,11 +18,11 @@
 
     <h3>Novo produto</h3>
     <form th:action="@{/cadastrar}" method="post">
-        <input name="codigo" type="number" placeholder="Codigo" required>
+        <input name="codigo" type="number" placeholder="Código" required>
         <input name="nome" placeholder="Nome" required>
-        <input name="preco" type="number" step="0.01" min="0.01" placeholder="Preco" required>
+        <input name="preco" type="number" step="0.01" min="0.01" placeholder="Preço" required>
         <input name="quantidade" type="number" min="0" placeholder="Quantidade" required>
-        <input name="minimo" type="number" min="0" placeholder="Minimo" required>
+        <input name="minimo" type="number" min="0" placeholder="Mínimo" required>
         <button>Cadastrar</button>
     </form>
 
@@ -51,10 +51,10 @@
         </tr>
     </table>
 
-    <h3>Vendas (data;produto;quantidade;total)</h3>
+    <h3>Vendas</h3>
     <ul>
         <li th:each="v : ${vendas}" th:text="${v}"></li>
     </ul>
-    <p>Total vendido: R$ <span th:text="${total}"></span></p>
+    <p>Total vendido: <span th:text="${total}"></span></p>
 </body>
 </html>

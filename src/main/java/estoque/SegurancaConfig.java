@@ -19,7 +19,7 @@ public class SegurancaConfig {
     @Bean
     SecurityFilterChain filtro(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
-                .formLogin(Customizer.withDefaults())
+                .formLogin(login -> login.loginPage("/login").permitAll())
                 .logout(Customizer.withDefaults());
         return http.build();
     }
