@@ -1,6 +1,6 @@
 # Controle de Estoque
 
-Controle de produtos e vendas no terminal.
+Controle de produtos e vendas no navegador, com login.
 
 ## O que faz
 
@@ -10,12 +10,17 @@ Controle de produtos e vendas no terminal.
 
 ## Como rodar
 
-Precisa do Java 17 ou mais novo. Dentro desta pasta:
+Precisa do Java 21 e do Maven. Dentro desta pasta:
 
 ```
-javac *.java
-java Main
+mvn spring-boot:run
 ```
+
+Depois abra http://localhost:8081. O login de teste está em `src/main/resources/application.properties`.
+
+## Evolução
+
+A primeira versão rodava no terminal (veja o histórico de commits). Depois passei para web com Spring Boot, Thymeleaf e Spring Security.
 
 ## Conceitos usados
 

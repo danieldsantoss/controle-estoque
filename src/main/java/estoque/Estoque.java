@@ -1,3 +1,6 @@
+package estoque;
+
+import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -8,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+@Service
 public class Estoque {
 
     private Path arquivoProdutos = Path.of("produtos.txt");

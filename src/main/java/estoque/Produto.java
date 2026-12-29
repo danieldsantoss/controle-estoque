@@ -1,3 +1,5 @@
+package estoque;
+
 import java.math.BigDecimal;
 
 public class Produto {
