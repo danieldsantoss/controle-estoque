@@ -45,6 +45,10 @@ public class Produto {
         return preco;
     }
 
+    public void setPreco(BigDecimal preco) {
+        this.preco = preco;
+    }
+
     public String paraLinha() {
         return codigo + ";" + nome + ";" + preco + ";" + quantidade + ";" + minimo;
     }

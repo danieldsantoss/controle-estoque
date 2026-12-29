@@ -3,12 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Entrar - Controle de Estoque</title>
-    <style>
-        body { font-family: Arial; max-width: 300px; margin: 60px auto; }
-        input { display: block; width: 100%; margin: 4px 0 12px; }
-    </style>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
 </head>
-<body>
+<body class="login">
     <h1>Controle de Estoque</h1>
     <p th:if="${param.error}"><b>Usuário ou senha incorretos.</b></p>
     <p th:if="${param.logout}"><b>Você saiu do sistema.</b></p>

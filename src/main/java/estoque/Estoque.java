@@ -73,6 +73,16 @@ public class Estoque {
         return soma;
     }
 
+    public void mudarPreco(Produto p, BigDecimal preco) {
+        p.setPreco(preco);
+        salvar();
+    }
+
+    public void excluir(Produto p) {
+        produtos.remove(p.getCodigo());
+        salvar();
+    }
+
     private List<String> ler(Path arquivo) {
         if (!Files.exists(arquivo)) {
             return new ArrayList<>();

@@ -24,8 +24,12 @@ public class ProdutoController {
     }
 
     @GetMapping("/")
-    public String inicio(Model model) {
-        model.addAttribute("produtos", estoque.todos());
+    public String inicio(@RequestParam(defaultValue = "") String busca, Model model) {
+        List<Produto> produtos = estoque.todos();
+        produtos.removeIf(p -> !p.getNome().toLowerCase().contains(busca.toLowerCase()));
+        model.addAttribute("busca", busca);
+        model.addAttribute("baixos", estoque.emFalta().size());
+        model.addAttribute("produtos", produtos);
         model.addAttribute("vendas", formatarVendas());
         model.addAttribute("total", dinheiro(estoque.totalVendido()));
         return "index";
@@ -68,6 +72,27 @@ public class ProdutoController {
         } catch (EstoqueInsuficienteException e) {
             return voltar(aviso, e.getMessage());
         }
+    }
+
+    @PostMapping("/preco")
+    public String mudarPreco(@RequestParam int codigo, @RequestParam BigDecimal preco, RedirectAttributes aviso) {
+        Produto produto = estoque.buscar(codigo);
+        preco = preco.setScale(2, RoundingMode.HALF_UP);
+        if (produto == null || preco.signum() <= 0) {
+            return voltar(aviso, "Dados inválidos.");
+        }
+        estoque.mudarPreco(produto, preco);
+        return voltar(aviso, "Preço atualizado!");
+    }
+
+    @PostMapping("/excluir")
+    public String excluir(@RequestParam int codigo, RedirectAttributes aviso) {
+        Produto produto = estoque.buscar(codigo);
+        if (produto == null) {
+            return voltar(aviso, "Produto não encontrado.");
+        }
+        estoque.excluir(produto);
+        return voltar(aviso, "Produto excluído!");
     }
 
     // ex: 28/12/2026 - 4x Caneta - R$ 10,00

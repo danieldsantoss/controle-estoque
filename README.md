@@ -7,6 +7,7 @@ Controle de produtos e vendas no navegador, com login.
 - Cadastrar produtos, repor e vender
 - Avisar quando o estoque está baixo
 - Relatório de vendas com total
+- Pesquisar, mudar preço e excluir produtos
 
 ## Como rodar
 
@@ -28,6 +29,6 @@ A primeira versão rodava no terminal (veja o histórico de commits). Depois pas
 
 ## O que quero melhorar
 
-- Editar e excluir produtos
+- Editar o nome do produto
 - Usar banco de dados
 

@@ -3,58 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <title>Controle de Estoque</title>
-    <style>
-        body { font-family: Arial; max-width: 800px; margin: 20px auto; }
-        table { border-collapse: collapse; width: 100%; }
-        td, th { border: 1px solid #ccc; padding: 6px; }
-        form { margin: 8px 0; }
-        td form { display: inline; }
-    </style>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
 </head>
 <body>
-    <h1>Controle de Estoque</h1>
-    <form th:action="@{/logout}" method="post"><button>Sair</button></form>
-    <p><b th:text="${mensagem}"></b></p>
+    <header>
+        <h1>Controle de Estoque</h1>
+        <form th:action="@{/logout}" method="post"><button>Sair</button></form>
+    </header>
+    <p class="aviso" th:if="${mensagem}" th:text="${mensagem}"></p>
 
-    <h3>Novo produto</h3>
-    <form th:action="@{/cadastrar}" method="post">
-        <input name="codigo" type="number" placeholder="Código" required>
-        <input name="nome" placeholder="Nome" required>
-        <input name="preco" type="number" step="0.01" min="0.01" placeholder="Preço" required>
-        <input name="quantidade" type="number" min="0" placeholder="Quantidade" required>
-        <input name="minimo" type="number" min="0" placeholder="Mínimo" required>
-        <button>Cadastrar</button>
-    </form>
+    <p class="alerta" th:if="${baixos > 0}" th:text="|Produtos com estoque baixo: ${baixos}|"></p>
 
-    <h3>Produtos</h3>
-    <table>
-        <tr><th>Produto</th><th>Repor</th><th>Vender</th></tr>
-        <tr th:each="p : ${produtos}">
-            <td>
-                <span th:text="${p.toString()}"></span>
-                <b th:if="${p.estoqueBaixo()}">(estoque baixo)</b>
-            </td>
-            <td>
-                <form th:action="@{/repor}" method="post">
-                    <input type="hidden" name="codigo" th:value="${p.codigo}">
-                    <input name="qtd" type="number" min="1" value="1" required>
-                    <button>Repor</button>
-                </form>
-            </td>
-            <td>
-                <form th:action="@{/vender}" method="post">
-                    <input type="hidden" name="codigo" th:value="${p.codigo}">
-                    <input name="qtd" type="number" min="1" value="1" required>
-                    <button>Vender</button>
-                </form>
-            </td>
-        </tr>
-    </table>
+    <section>
+        <h3>Novo produto</h3>
+        <form th:action="@{/cadastrar}" method="post">
+            <input name="codigo" type="number" placeholder="Código" required>
+            <input name="nome" placeholder="Nome" required>
+            <input name="preco" type="number" step="0.01" min="0.01" placeholder="Preço" required>
+            <input name="quantidade" type="number" min="0" placeholder="Quantidade" required>
+            <input name="minimo" type="number" min="0" placeholder="Mínimo" required>
+            <button>Cadastrar</button>
+        </form>
+    </section>
 
-    <h3>Vendas</h3>
-    <ul>
-        <li th:each="v : ${vendas}" th:text="${v}"></li>
-    </ul>
-    <p>Total vendido: <span th:text="${total}"></span></p>
+    <section>
+        <h3>Produtos</h3>
+        <form th:action="@{/}" method="get">
+            <input name="busca" th:value="${busca}" placeholder="Nome do produto">
+            <button>Pesquisar</button>
+        </form>
+        <p th:if="${produtos.isEmpty()}">Nenhum produto encontrado.</p>
+        <table>
+            <tr th:each="p : ${produtos}">
+                <td>
+                    <span th:text="${p.toString()}"></span>
+                    <span class="alerta" th:if="${p.estoqueBaixo()}">estoque baixo</span>
+                    <br>
+                    <form th:action="@{/vender}" method="post">
+                        <input type="hidden" name="codigo" th:value="${p.codigo}">
+                        <input name="qtd" type="number" min="1" value="1" required>
+                        <button>Vender</button>
+                    </form>
+                    <form th:action="@{/repor}" method="post">
+                        <input type="hidden" name="codigo" th:value="${p.codigo}">
+                        <input name="qtd" type="number" min="1" value="1" required>
+                        <button>Repor</button>
+                    </form>
+                    <form th:action="@{/preco}" method="post">
+                        <input type="hidden" name="codigo" th:value="${p.codigo}">
+                        <input name="preco" type="number" step="0.01" min="0.01" placeholder="Novo preço" required>
+                        <button>Mudar preço</button>
+                    </form>
+                    <form th:action="@{/excluir}" method="post" onsubmit="return confirm('Excluir o produto?')">
+                        <input type="hidden" name="codigo" th:value="${p.codigo}">
+                        <button>Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h3>Vendas</h3>
+        <ul>
+            <li th:each="v : ${vendas}" th:text="${v}"></li>
+        </ul>
+        <p>Total vendido: <b th:text="${total}"></b></p>
+    </section>
 </body>
 </html>
